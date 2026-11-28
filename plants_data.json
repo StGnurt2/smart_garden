@@ -1,0 +1,56 @@
+{
+  "xuong rong": {
+    "display_name": "Xương rồng / Sen đá",
+    "category": "Chịu hạn",
+    "min_soil": 15,
+    "target_soil": 25,
+    "max_temp": 35.0,
+    "target_temp": 31.0,
+    "note": "Ưa đất khô thoáng, tránh úng nước."
+  },
+  "hung que": {
+    "display_name": "Húng quế / Rau thơm",
+    "category": "Rau thơm",
+    "min_soil": 45,
+    "target_soil": 65,
+    "max_temp": 30.0,
+    "target_temp": 27.0,
+    "note": "Giữ ẩm vừa phải, thoáng khí."
+  },
+  "dau tay": {
+    "display_name": "Dâu tây",
+    "category": "Ăn quả / Chậu",
+    "min_soil": 50,
+    "target_soil": 70,
+    "max_temp": 26.0,
+    "target_temp": 23.0,
+    "note": "Nhạy cảm với nhiệt độ cao, ưu tiên hạ nhiệt sớm."
+  },
+  "ca chua": {
+    "display_name": "Cà chua / Ớt",
+    "category": "Cây ăn quả",
+    "min_soil": 45,
+    "target_soil": 65,
+    "max_temp": 31.0,
+    "target_temp": 28.0,
+    "note": "Độ ẩm ổn định giúp ra hoa đậu quả tốt."
+  },
+  "trau ba": {
+    "display_name": "Trầu bà / Cây để bàn",
+    "category": "Nội thất",
+    "min_soil": 40,
+    "target_soil": 60,
+    "max_temp": 30.0,
+    "target_temp": 27.0,
+    "note": "Phù hợp môi trường trong nhà, ẩm nhẹ."
+  },
+  "cai xanh": {
+    "display_name": "Cải xanh / Rau ăn lá",
+    "category": "Rau ăn lá",
+    "min_soil": 55,
+    "target_soil": 75,
+    "max_temp": 28.0,
+    "target_temp": 25.0,
+    "note": "Cần độ ẩm đất khá cao và nhiệt độ mát."
+  }
+}

@@ -124,12 +124,6 @@ with state_lock:
         "target_temp": 27.0,
         "note": "Giữ ẩm vừa phải, thoáng khí.",
     }
-    latest_telemetry = {
-        "soil_pct": 0.0,
-        "temp_c": 0.0,
-        "pump_on": False,
-        "fan_on": False,
-    }
 
 
 @app.get("/")
@@ -139,7 +133,6 @@ def index():
             "index.html",
             plants=dict(plants_db),
             cfg=dict(current_config),
-            tel=dict(latest_telemetry),
         )
 
 
@@ -153,7 +146,6 @@ def select_plant():
             "index.html",
             plants=dict(plants_db),
             cfg=dict(current_config),
-            tel=dict(latest_telemetry),
         )
 
 
@@ -195,28 +187,26 @@ def save_custom():
             "index.html",
             plants=dict(plants_db),
             cfg=dict(current_config),
-            tel=dict(latest_telemetry),
         )
+
+
+@app.get("/api/target")
+def api_target():
+    with state_lock:
+        return jsonify({
+            "plant_name": current_config["plant_name"],
+            "category": current_config["category"],
+            "min_soil": current_config["min_soil"],
+            "target_soil": current_config["target_soil"],
+            "max_temp": current_config["max_temp"],
+            "target_temp": current_config["target_temp"],
+            "note": current_config.get("note", ""),
+        })
 
 
 @app.get("/api/config")
 def api_config():
-    with state_lock:
-        return jsonify(dict(current_config))
-
-
-@app.post("/api/telemetry")
-def api_telemetry():
-    global latest_telemetry
-    data = request.get_json(silent=True) or {}
-    with state_lock:
-        latest_telemetry = {
-            "soil_pct": round(safe_float(data.get("soil_pct"), latest_telemetry["soil_pct"]), 1),
-            "temp_c": round(safe_float(data.get("temp_c"), latest_telemetry["temp_c"]), 1),
-            "pump_on": bool(data.get("pump_on", latest_telemetry["pump_on"])),
-            "fan_on": bool(data.get("fan_on", latest_telemetry["fan_on"])),
-        }
-    return jsonify({"status": "ok"})
+    return api_target()
 
 
 if __name__ == "__main__":

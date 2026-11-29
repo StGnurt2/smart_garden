@@ -22,7 +22,7 @@
       margin-bottom: 18px;
     }
     .header h1 { margin: 0 0 6px; font-size: 22px; }
-    .header p { margin: 0; opacity: 0.9; font-size: 14px; }
+    .header p { margin: 0; opacity: 0.92; font-size: 14px; }
     .card {
       background: #fff;
       border: 1px solid #dce6df;
@@ -73,9 +73,7 @@
     }
     .metric .label { font-size: 12px; color: #5c6f64; }
     .metric .val { font-size: 20px; font-weight: 700; margin-top: 4px; }
-    .status-on { color: #1b5e20; }
-    .status-off { color: #6c757d; }
-    .hint { font-size: 13px; color: #54665b; margin-top: 8px; }
+    .hint { font-size: 13px; color: #54665b; margin-top: 10px; }
     .badge {
       display: inline-block;
       background: #e3f2fd;
@@ -92,14 +90,14 @@
   <div class="container">
     <div class="header">
       <h1>Vườn Cây Thông Minh — Điều Khiển Ngưỡng Theo Tên Cây</h1>
-      <p>Nhập tên cây để sinh/tra cứu ngưỡng từ file dữ liệu & gửi sang ESP8266 tự bật/tắt bơm và quạt.</p>
+      <p>Chọn hoặc nhập tên cây để áp dụng ngưỡng cho ESP8266 tự đọc cảm biến, bật/tắt bơm &amp; quạt và hiển thị tại chỗ.</p>
     </div>
 
     <div class="card">
-      <h2>1. Nhập tên cây trồng</h2>
+      <h2>1. Chọn hoặc nhập tên cây trồng</h2>
       <form method="post" action="/select-plant" class="search-row">
         <input class="main-input" type="text" name="plant_name"
-               placeholder="Nhập tên cây (VD: Dâu tây, Húng quế, Xương rồng, Cà chua...)" required>
+               placeholder="Nhập tên cây (VD: Sen đá, Bạc hà, Rau cải, Xương rồng...)" required>
         <button type="submit">Áp dụng cho ESP8266</button>
       </form>
 
@@ -155,35 +153,9 @@
           </div>
         </div>
         <div style="margin-top: 12px;">
-          <button type="submit" class="secondary">Cập nhật & lưu vào plants_data.json</button>
+          <button type="submit" class="secondary">Cập nhật &amp; lưu vào plants_data.json</button>
         </div>
       </form>
-    </div>
-
-    <div class="card">
-      <h2>3. Dữ liệu thực tế từ ESP8266</h2>
-      <div class="grid-2">
-        <div class="metric">
-          <div class="label">Độ ẩm đất hiện tại</div>
-          <div class="val">{{ tel.soil_pct }}%</div>
-        </div>
-        <div class="metric">
-          <div class="label">Nhiệt độ hiện tại</div>
-          <div class="val">{{ tel.temp_c }}°C</div>
-        </div>
-        <div class="metric">
-          <div class="label">Trạng thái máy bơm</div>
-          <div class="val {{ 'status-on' if tel.pump_on else 'status-off' }}">
-            {{ "ĐANG BẬT" if tel.pump_on else "ĐANG TẮT" }}
-          </div>
-        </div>
-        <div class="metric">
-          <div class="label">Trạng thái quạt</div>
-          <div class="val {{ 'status-on' if tel.fan_on else 'status-off' }}">
-            {{ "ĐANG BẬT" if tel.fan_on else "ĐANG TẮT" }}
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </body>
